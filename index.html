@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOVEQUEST ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff0066, #7a5cff, #ff4e8d);
+      background-size: 400% 400%;
+      animation: bgMove 10s infinite alternate;
+      color: white;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: left; }
+      100% { background-position: right; }
+    }
+
+    .particles span {
+      position: absolute;
+      display: block;
+      color: white;
+      animation: float 8s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); }
+      100% { transform: translateY(-10vh) scale(1.5); }
+    }
+
+    .main {
+      position: absolute;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 700px;
+      padding: 50px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+      animation: fadeIn 2s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .title {
+      font-size: 70px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px white;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .subtitle {
+      font-size: 22px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .name-input {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 28px;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 40px;
+      font-family: inherit;
+      font-size: 16px;
+      text-align: center;
+      color: #ff0066;
+      background: rgba(255, 255, 255, 0.95);
+      outline: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .name-input:focus {
+      transform: scale(1.03);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+
+    .name-input.shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .counter {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-bottom: 35px;
+    }
+
+    .counter-box {
+      width: 120px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      transition: transform 0.3s;
+    }
+
+    .counter-box:hover {
+      transform: scale(1.08);
+    }
+
+    .counter-box h2 {
+      font-size: 35px;
+    }
+
+    .counter-box p {
+      font-size: 15px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 35px;
+      border: none;
+      border-radius: 40px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.4s;
+      font-family: inherit;
+    }
+
+    .start-btn {
+      background: white;
+      color: #ff0066;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px white;
+    }
+
+    .adv-btn {
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      color: #4a0040;
+    }
+
+    .adv-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+    }
+
+    .music-btn {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .music-btn:hover {
+      background: white;
+      color: #ff0066;
+    }
+
+    .bottom {
+      margin-top: 30px;
+      font-size: 15px;
+      opacity: 0.8;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 25px;
+      animation: heartMove 6s infinite linear;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    @keyframes heartMove {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-100vh); }
+    }
+
+    @media (max-width: 700px) {
+      .title { font-size: 45px; }
+      .subtitle { font-size: 18px; }
+      .counter { flex-direction: column; align-items: center; }
+      .card { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop>
+    <source src="music/love.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="particles">
+    <span style="left:5%;font-size:20px;animation-delay:0s;">❤️</span>
+    <span style="left:15%;font-size:30px;animation-delay:1s;">💕</span>
+    <span style="left:25%;font-size:22px;animation-delay:2s;">💖</span>
+    <span style="left:35%;font-size:35px;animation-delay:0.5s;">💘</span>
+    <span style="left:45%;font-size:18px;animation-delay:1.5s;">❤️</span>
+    <span style="left:55%;font-size:25px;animation-delay:2.5s;">💕</span>
+    <span style="left:65%;font-size:32px;animation-delay:0.8s;">💖</span>
+    <span style="left:75%;font-size:20px;animation-delay:1.8s;">💘</span>
+    <span style="left:85%;font-size:30px;animation-delay:2.2s;">❤️</span>
+  </div>
+
+  <div class="main">
+    <div class="card">
+      <h1 class="title">LOVEQUEST ❤️</h1>
+
+      <p class="subtitle">
+        Complete 25 Romantic Levels 💕<br>
+        Upload Photos 📸 Videos 🎥 Voice Notes 🎙️<br>
+        Unlock Secret Rewards ❤️
+      </p>
+
+      <input
+        type="text"
+        id="nameInput"
+        class="name-input"
+        placeholder="Enter your name 💕"
+        maxlength="30"
+        autocomplete="name"
+      >
+
+      <div class="counter">
+        <div class="counter-box">
+          <h2>25</h2>
+          <p>Levels</p>
+        </div>
+        <div class="counter-box">
+          <h2>125</h2>
+          <p>Questions</p>
+        </div>
+        <div class="counter-box">
+          <h2>❤️</h2>
+          <p>Rewards</p>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="button" class="btn start-btn" onclick="startJourney()">
+          Start Love Journey 💖
+        </button>
+        <button type="button" class="btn adv-btn" onclick="startAdvanced()">
+          Advanced 👑
+        </button>
+        <button type="button" class="btn music-btn" onclick="toggleMusic()">
+          🎵 Music
+        </button>
+      </div>
+
+      <p class="bottom">💕 Romantic Couple Challenge Website 💕</p>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const music = document.getElementById("bgMusic");
+    const nameInput = document.getElementById("nameInput");
+    let isPlaying = false;
+
+    const saved = localStorage.getItem(LoveQuestConfig.playerNameKey);
+    if (saved) nameInput.value = saved;
+
+    function saveName() {
+      const n = nameInput.value.trim();
+      if (!n) {
+        nameInput.classList.add("shake");
+        nameInput.focus();
+        setTimeout(() => nameInput.classList.remove("shake"), 400);
+        return false;
+      }
+      localStorage.setItem(LoveQuestConfig.playerNameKey, n);
+      return true;
+    }
+
+    function startJourney() {
+      if (!saveName()) return;
+      window.location.href = "levels.html";
+    }
+
+    function startAdvanced() {
+      if (!saveName()) return;
+      startAdvancedLevels();
+    }
+
+    function toggleMusic() {
+      if (!music) return;
+      if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+      } else {
+        music.play().catch(() => {});
+        isPlaying = true;
+      }
+    }
+
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") startJourney();
+    });
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = ["❤️", "💕", "💖", "💘"][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 30 + 20 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+</body>
+</html>

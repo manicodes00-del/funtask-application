@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copy of config — Tomcat can also read ../config/database.xml via DatabaseConfig.jspf -->
+<lovequest>
+  <database>
+    <driver>mysql</driver>
+    <host>localhost</host>
+    <port>3306</port>
+    <name>lovequest_db</name>
+    <username>root</username>
+    <password></password>
+    <charset>utf8mb4</charset>
+  </database>
+  <app>
+    <upload_folder>uploads</upload_folder>
+    <max_upload_mb>25</max_upload_mb>
+  </app>
+</lovequest>

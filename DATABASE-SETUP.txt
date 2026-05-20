@@ -1,0 +1,42 @@
+LOVEQUEST — XML + PHP + JSP + MySQL SETUP
+==========================================
+
+1) INSTALL MySQL (XAMPP includes MySQL + PHP)
+   - Download XAMPP: https://www.apachefriends.org/
+
+2) EDIT DATABASE CONFIG (XML)
+   File: config/database.xml
+   - Set <username> and <password> for MySQL
+   - Database name: lovequest_db
+
+3) CREATE DATABASE TABLES
+   Option A — Browser:
+     Start Apache + MySQL in XAMPP
+     Open: http://localhost/funTask%20Application/php/init_db.php
+
+   Option B — phpMyAdmin:
+     Import file: database/schema.sql
+
+4) COPY PROJECT TO XAMPP
+   Copy folder to: C:\xampp\htdocs\funTask Application\
+   Open app: http://localhost/funTask%20Application/index.html
+
+5) PHP API (default backend)
+   - Save answers:  php/api/save_submission.php
+   - Get progress:  php/api/get_progress.php
+   - Export XML:    php/api/export_xml.php
+
+6) JSP API (Tomcat — optional)
+   - Install Apache Tomcat 10+
+   - Add mysql-connector-j.jar to Tomcat lib/ or WEB-INF/lib/
+   - Deploy jsp/ folder as web app
+   - URLs: jsp/saveSubmission.jsp, getProgress.jsp, exportXml.jsp
+   - On index.html click "JSP" to switch backend
+
+7) FLOW
+   Girlfriend submits level → saved to MySQL → files in uploads/
+   → WhatsApp opens with text answers → you see all in database
+
+8) VIEW DATA AS XML
+   http://localhost/funTask%20Application/php/api/export_xml.php
+   http://localhost/funTask%20Application/php/api/export_xml.php?player_name=HerName

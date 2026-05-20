@@ -1,0 +1,238 @@
+/* Simple interactive home — one screen, no clutter */
+body.page-simple {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#heartsCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: min(88%, 380px);
+  padding: 40px 32px 36px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease-out;
+}
+
+.card.tilt {
+  transition: none;
+}
+
+.card .title {
+  font-size: clamp(38px, 10vw, 48px);
+  margin-bottom: 4px;
+  letter-spacing: 0.06em;
+}
+
+.card .title.pulse {
+  animation: titlePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.tag {
+  font-size: 36px;
+  margin-bottom: 28px;
+  animation: tagBeat 1.2s ease-in-out infinite;
+  cursor: pointer;
+  user-select: none;
+}
+
+@keyframes tagBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+}
+
+.name-input {
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto 20px;
+  display: block;
+  padding: 14px 20px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 16px;
+  text-align: center;
+  color: #2d1b4e;
+  background: #fff5f8;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+}
+
+.name-input:focus {
+  border-color: #ff6b9d;
+  box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.3);
+  transform: scale(1.02);
+}
+
+.page-simple .btn-group {
+  gap: 12px;
+}
+
+.page-simple .btn-primary,
+.page-simple .btn-secondary {
+  max-width: 280px;
+}
+
+.page-simple .btn-secondary {
+  margin-top: 0;
+}
+
+/* Pop heart on click */
+.pop-heart {
+  position: fixed;
+  font-size: 24px;
+  pointer-events: none;
+  z-index: 50;
+  animation: popUp 1s ease-out forwards;
+}
+
+@keyframes popUp {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1.2);
+  }
+}
+
+/* WhatsApp modal + toast (levels) */
+.wa-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 5, 30, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.wa-modal-box {
+  position: relative;
+  width: min(100%, 400px);
+  padding: 32px 28px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #2d1b4e, #4a1942);
+  border: 1px solid rgba(255, 107, 157, 0.4);
+  text-align: center;
+  color: #fff;
+}
+
+.wa-modal-box h3 { font-size: 22px; margin-bottom: 8px; }
+
+.wa-number {
+  font-size: 26px;
+  font-weight: 700;
+  color: #25d366;
+  margin: 12px 0;
+}
+
+.wa-hint, .wa-note {
+  font-size: 14px;
+  opacity: 0.85;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+
+.wa-btn-primary {
+  display: block;
+  width: 100%;
+  margin: 16px 0 10px;
+  padding: 16px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.wa-btn-alt {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.wa-btn-copy, .wa-btn-done {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.wa-btn-copy {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+
+.wa-btn-done {
+  background: linear-gradient(135deg, #ff2d6f, #7c4dff);
+  color: #fff;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.wa-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+  width: auto;
+  max-width: none;
+  padding: 0;
+}
+
+.lq-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  z-index: 8000;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(26, 10, 46, 0.95);
+  border: 1px solid #ffd166;
+  color: #fff;
+  font-size: 14px;
+  opacity: 0;
+  transition: all 0.35s ease;
+  pointer-events: none;
+}
+
+.lq-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

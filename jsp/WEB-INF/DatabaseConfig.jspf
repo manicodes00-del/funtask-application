@@ -1,0 +1,60 @@
+<%!
+  import java.io.*;
+  import java.nio.file.*;
+  import javax.xml.parsers.*;
+  import org.w3c.dom.*;
+  import java.sql.*;
+
+  public class LoveQuestDB {
+
+    public static Document loadXmlConfig(ServletContext app) throws Exception {
+      String path = app.getRealPath("/WEB-INF/../../../config/database.xml");
+      if (path == null || !new File(path).exists()) {
+        path = app.getRealPath("/WEB-INF/database.xml");
+      }
+      DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+      DocumentBuilder builder = factory.newDocumentBuilder();
+      return builder.parse(new File(path));
+    }
+
+    public static String getTag(Document doc, String parent, String tag) {
+      NodeList parents = doc.getElementsByTagName(parent);
+      if (parents.getLength() == 0) return "";
+      Element el = (Element) parents.item(0);
+      NodeList nodes = el.getElementsByTagName(tag);
+      if (nodes.getLength() == 0) return "";
+      return nodes.item(0).getTextContent().trim();
+    }
+
+    public static Connection getConnection(ServletContext app) throws Exception {
+      Document doc = loadXmlConfig(app);
+      String host = getTag(doc, "database", "host");
+      String port = getTag(doc, "database", "port");
+      String name = getTag(doc, "database", "name");
+      String user = getTag(doc, "database", "username");
+      String pass = getTag(doc, "database", "password");
+
+      String url = "jdbc:mysql://" + host + ":" + port + "/" + name
+          + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+      Class.forName("com.mysql.cj.jdbc.Driver");
+      return DriverManager.getConnection(url, user, pass);
+    }
+
+    public static String getUploadFolder(ServletContext app) throws Exception {
+      Document doc = loadXmlConfig(app);
+      String folder = getTag(doc, "app", "upload_folder");
+      String base = app.getRealPath("/");
+      File dir = new File(base, "../../" + folder);
+      if (!dir.exists()) dir.mkdirs();
+      return dir.getAbsolutePath() + File.separator;
+    }
+
+    public static String jsonEscape(String s) {
+      if (s == null) return "";
+      return s.replace("\\", "\\\\")
+              .replace("\"", "\\\"")
+              .replace("\n", "\\n")
+              .replace("\r", "");
+    }
+  }
+%>
